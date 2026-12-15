@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartify — Instagram preview</title>
+<meta name="claude:search" content="A mock Instagram profile page for the Kartify seller brand. Shows the profile header, bio and a 3-column grid of the planned Reels, carousels and posts. Tapping a tile opens it full-size with the caption and a download button. A content preview that looks like a real Instagram account.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ig:#0095f6;--line:#dbdbdb;--soft:#737373;--ink:#262626}
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:var(--ink);font-family:"Schibsted Grotesk",-apple-system,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.top .ig{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.top .lnk{font-size:13px;font-weight:700;color:var(--ig)}
+.wrap{max-width:935px;margin:0 auto;padding:22px 16px 80px}
+.ribbon{background:#eff6ff;border:1px solid #cfe3fb;color:#1559a8;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:18px}
+.prof{display:flex;gap:28px;align-items:center;padding:6px 0 22px;border-bottom:1px solid var(--line)}
+.ava{width:150px;height:150px;border-radius:50%;flex:none;object-fit:cover;border:1px solid var(--line)}
+.meta{flex:1;min-width:0}
+.row1{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.uname{font-size:22px;font-weight:500}
+.btn{border:0;border-radius:8px;padding:7px 16px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.btn.f{background:var(--ig);color:#fff}
+.btn.s{background:#efefef;color:var(--ink)}
+.stats{display:flex;gap:34px;margin:18px 0 14px;font-size:15px}
+.stats b{font-weight:800}
+.bio{font-size:14px;line-height:1.5;max-width:420px}
+.bio .nm{font-weight:800}
+.bio .grn{color:#16694F;font-weight:700}
+@media(max-width:735px){
+  .prof{gap:18px;align-items:flex-start}
+  .ava{width:88px;height:88px}
+  .stats{position:static;gap:22px;justify-content:space-around;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:16px -16px 0}
+  .stats div{text-align:center;display:flex;flex-direction:column}
+  .bio{margin-top:14px;max-width:none}
+  .row1{gap:12px}.uname{font-size:18px}
+}
+.tabbar{display:flex;justify-content:center;gap:60px;border-top:1px solid #000;margin-top:-1px;padding-top:12px}
+.tab{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink);display:flex;align-items:center;gap:6px;padding:4px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px}
+.cellbtn{position:relative;padding:0;border:0;background:#eee;cursor:pointer;aspect-ratio:1/1;overflow:hidden;display:block}
+.cellbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.cellbtn .ic{position:absolute;top:8px;right:8px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.cellbtn .day{position:absolute;left:8px;top:8px;background:#000a;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}
+.cellbtn:hover img{opacity:.92}
+/* lightbox */
+.lb{position:fixed;inset:0;background:#000d;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lbbox{background:#fff;border-radius:14px;max-width:860px;width:100%;max-height:92vh;overflow:hidden;display:grid;grid-template-columns:1fr 340px}
+@media(max-width:720px){.lbbox{grid-template-columns:1fr;max-height:94vh;overflow-y:auto}}
+.lbmedia{background:#000;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.lbmedia video,.lbmedia .cur{width:100%;max-height:92vh;object-fit:contain;display:block}
+@media(max-width:720px){.lbmedia video,.lbmedia .cur{max-height:60vh}}
+.lbnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:99px;border:0;background:#ffffffe0;font-size:22px;font-weight:800;cursor:pointer}
+.lbnav.p{left:10px}.lbnav.n{right:10px}
+.lbside{padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.lbhead{display:flex;align-items:center;gap:10px}
+.lbhead img{width:36px;height:36px;border-radius:50%}
+.lbhead b{font-size:14px}
+.lbhead .sub{font-size:12px;color:var(--soft)}
+.cap{font-size:13.5px;line-height:1.5;white-space:pre-wrap;flex:1}
+.dlbtn{display:block;text-align:center;background:var(--ig);color:#fff;border:0;border-radius:8px;padding:11px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.x{position:absolute;top:14px;right:18px;color:#fff;font-size:30px;font-weight:300;cursor:pointer;z-index:22;line-height:1}
+.cc2{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#000a;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+svg{display:block}
+</style>
+</head>
+<body>
+<div class="top"><span class="ig">Instagram</span><a class="lnk" href="index.html">Review &amp; approve →</a></div>
+<div class="wrap">
+<div class="ribbon">👁️ Preview — this is how the profile will look once posting starts. Tap any tile to open it and view.</div>
+<div class="prof">
+  <img class="ava" src="review-media/profile.jpg" alt="Kartify">
+  <div class="meta">
+    <div class="row1"><span class="uname">kartify.store</span><button class="btn f">Follow</button><button class="btn s">Message</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="bio"><div class="nm">Kartify · Apna Online Store</div>🏪 Sellers ke liye apna online store — aapke naam se<br>💳 UPI payment · 🔄 Courier sync<br><span class="grn">👇 Free demo ke liye "DEMO" comment karo</span><br>thekartify.com</div>
+  </div>
+</div>
+<div class="tabbar"><div class="tab">▦ POSTS</div></div>
+<div class="grid" id="grid"></div>
+</div>
+
+<div class="lb" id="lb">
+  <span class="x" onclick="closeLb()">×</span>
+  <div class="lbbox" onclick="event.stopPropagation()">
+    <div class="lbmedia" id="lbmedia"></div>
+    <div class="lbside">
+      <div class="lbhead"><img src="review-media/profile.jpg"><div><b>kartify.store</b><div class="sub" id="lbsub"></div></div></div>
+      <div class="cap" id="lbcap"></div>
+      <div id="lbdl"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA={"brand":"Kartify","handle":"@kartify.store","cadence":"Launch: 3 intro posts (Days 1-3). Then daily — 1 Reel + 1 Post/Carousel. · Times (IST): Reel 1:00 PM, Post 8:00 PM","note":"Days 1-3 are the brand-intro images (opener grid). Days 4-6 are Reel + Carousel; their reel voice-over names the courier partners (JD / Selloship) while the image posts use the logos. Days 7-9 are single posts. Days 10+ need new content.","days":[{"day":1,"theme":"Intro — Welcome","reel":null,"post":{"type":"post","caption":"Namaste 👋 Kartify mein aapka swagat hai.\nSellers ke liye apna online store — aapke naam se, aapke daam.\nFollow karke judey rahiye, roz kuch naya aa raha hai. 🏪\n\n#seller #onlinestore #resellingbusiness #whatsappbusiness #kartify","slides":null,"img":"review-media/d1-post.jpg","time":"8:00 PM"}},{"day":2,"theme":"Intro — Aapko kya milta hai","reel":null,"post":{"type":"post","caption":"Kartify par aapko kya milta hai? 👇\n🏪 Store aapke naam ka — apni dukaan, apni pehchaan\n💳 UPI payment, store ke andar — screenshot ki tension khatam\n🔄 Order seedha aapke courier par sync — aap bas maal bhejo\n\nApni online dukaan banani hai? Comment karo DEMO.\n\n#seller #onlinestore #whatsappbusiness #sellerindia #kartify","slides":null,"img":"review-media/d2-post.jpg","time":"8:00 PM"}},{"day":3,"theme":"Intro — Free demo","reel":null,"post":{"type":"post","caption":"Apna online store, free mein dekho. 7 din. Bina coding. 🎁\nComment karo DEMO 👇 — hum aapke naam ka demo store bana denge.\n\n#seller #freedemo #onlinestore #resellingbusiness #kartify","slides":null,"img":"review-media/d3-post.jpg","time":"8:00 PM"}},{"day":4,"theme":"Screenshot — getting paid","reel":{"script":"Supplier se maal leke bechte ho? Product hai, photo hai. Par paisa?\nCustomer COD bolta hai ya screenshot bhejta hai, aur aap peeche bhaagte raho.\nKartify par aapka apna store, jahan customer khud UPI se pay karke order karta hai.\nOrder seedha aapke courier partner par sync hota hai. Shipping wahi, bas paisa pehle.\nApne naam ka demo store free mein dekhna hai? Comment karo DEMO.","caption":"Payment ka screenshot aaya… par paisa aaya ya nahi? 🤔\nKartify par customer khud order karta hai, UPI se store ke andar hi pay karta hai, aur order seedha aapke courier partner par chala jaata hai.\n\nShipping wahi, bas paisa pehle.\nFree demo store chahiye? Comment karo DEMO 👇\n\n#seller #resellingbusiness #onlinebusiness #whatsappbusiness #kartify","voiceNote":null,"media":"review-media/d4-reel.mp4","poster":"review-media/d4-poster.jpg","time":"1:00 PM"},"post":{"type":"carousel","caption":"Screenshot aaya, par paisa aaya ya nahi? 🤔\nHar order par wahi kaam: photo bhejo, rate batao, screenshot check karo, address likho.\n\nKartify par 👉\n✅ Store aapke naam ka\n✅ Customer UPI se store ke andar hi pay karta hai\n✅ Order seedha aapke courier par sync\n\nShipping wahi, bas paisa pehle.\nComment karo DEMO 👇 (Swipe karke poora dekho →)\n\n#seller #resellingbusiness #onlinebusiness #whatsappbusiness #sellerindia #kartify","slides":["review-media/d4-s1.jpg","review-media/d4-s2.jpg","review-media/d4-s3.jpg","review-media/d4-s4.jpg","review-media/d4-s5.jpg","review-media/d4-s6.jpg"],"img":null,"time":"8:00 PM"}},{"day":5,"theme":"Courier free hai — toh Kartify kyun?","reel":{"script":"Aapke courier apps free hain, toh Kartify kyun?\nWoh shipping ke liye bahut acche hain. Aap unse shipping karte rahiye.\nPar store unke naam pe hota hai, aur paisa COD ya screenshot se aata hai.\nKartify par store aapke naam ka, aur payment UPI se store ke andar hi.\nFree demo store ke liye comment karo DEMO.","caption":"\"Courier apps toh free hain, Kartify kyun?\" 🤷\nShipping unhi se karo, woh best hain. Kartify ka order seedha unpar sync hota hai.\nFarak bas itna: store aapke naam ka, aur payment store ke andar.\n\nComment karo DEMO, free demo store aapke naam se 👇\n\n#seller #onlinestore #sellerindia #whatsappbusiness #kartify","voiceNote":"Audio in this reel still says the courier names (JD / Selloship). To make it logo-only, the voice needs re-recording.","media":"review-media/d5-reel.mp4","poster":"review-media/d5-poster.jpg","time":"1:00 PM"},"post":{"type":"carousel","caption":"\"Ye dono free hain, toh Kartify kyun?\" 🤷 (dekho slide 1)\nLast slide tak swipe karo 👉\n\nShipping apne courier se karte rahiye, woh best hain.\nKartify sirf woh deta hai jo unke paas nahi:\n🏪 Store aapke naam ka\n💳 Payment UPI se, store ke andar\n🔄 Order seedha courier par sync\n\nFree demo store, aapke naam se. Comment karo DEMO 👇\n\n#seller #onlinestore #sellerindia #smallbusinessindia #kartify","slides":["review-media/d5-s1.jpg","review-media/d5-s2.jpg","review-media/d5-s3.jpg","review-media/d5-s4.jpg","review-media/d5-s5.jpg","review-media/d5-s6.jpg"],"img":null,"time":"8:00 PM"}},{"day":6,"theme":"Ek order, das message","reel":{"script":"Ek order, das message.\nPhoto bhejo, rate batao, payment check karo, address likho. Din bhar bas WhatsApp.\nKartify par catalogue khud update hota hai.\nOrder aur payment ek dashboard mein. Order seedha aapke courier par sync, aap bas maal bhejo.\nEk baar apna store dekh lo, free. Comment karo DEMO.","caption":"Ek order ke liye das message? 📱\nKartify par catalogue khud update hota hai, aur order aur payment ek dashboard mein aate hain. Order seedha aapke courier par sync, aap bas maal bhejo 📦\n\nApna store free mein dekhna hai? Comment karo DEMO 👇\n\n#seller #resellingbusiness #smallbusinessindia #onlineselling #kartify","voiceNote":null,"media":"review-media/d6-reel.mp4","poster":"review-media/d6-poster.jpg","time":"1:00 PM"},"post":{"type":"carousel","caption":"Ek order. Das message. 📱\n\"Kitne ka hai?\" \"Size hai?\" \"Kam karo.\" \"Screenshot bhejo.\" \"Address bhejo.\" Sound familiar? 😅\n\nKartify par:\n📦 Catalogue khud update hota hai\n📊 Order aur payment ek dashboard mein\n🔄 Order seedha courier par sync\n\nAap bas maal bhejo.\nComment karo DEMO 👇\n\n#seller #smallbusinessindia #onlineselling #whatsappbusiness #kartify","slides":["review-media/d6-s1.jpg","review-media/d6-s2.jpg","review-media/d6-s3.jpg","review-media/d6-s4.jpg","review-media/d6-s5.jpg","review-media/d6-s6.jpg"],"img":null,"time":"8:00 PM"}},{"day":7,"theme":"Naam aapka","reel":null,"post":{"type":"post","caption":"Dukaan aapki, mehnat aapki. Toh naam kisi aur ka kyun? 🏪\nKartify par apna store, apne naam se, jaise theaquawatch.thekartify.com.\nComment karo DEMO, free demo store aapke naam se 👇\n\n#seller #apnadukaan #onlinestore #kartify","slides":null,"img":"review-media/d7-post.jpg","time":"8:00 PM"}},{"day":8,"theme":"UPI store ke andar","reel":null,"post":{"type":"post","caption":"Screenshot nahi. UPI store ke andar. 💳\nCustomer store par hi pay karta hai aur payment verify hota hai. Fake screenshot ki tension khatam.\nComment karo DEMO 👇\n\n#seller #upi #onlinepayment #sellerindia #kartify","slides":null,"img":"review-media/d8-post.jpg","time":"8:00 PM"}},{"day":9,"theme":"Free demo reminder","reel":null,"post":{"type":"post","caption":"Apna online store dekhna hai? 7 din, free, aapke naam se. 🎁\nKoi coding nahi. Bas comment karo DEMO, baaki hum bata denge.\n\n#seller #freedemo #onlinestore #resellingbusiness #kartify","slides":null,"img":"review-media/d9-post.jpg","time":"8:00 PM"}}],"dl":false}, DL=DATA.dl;
+const FEED=[];
+for(const d of DATA.days){
+  if(d.reel)FEED.push({k:'reel',day:d.day,theme:d.theme,time:d.reel.time,cap:d.reel.caption,media:d.reel.media,poster:d.reel.poster});
+  if(d.post.type==='carousel')FEED.push({k:'carousel',day:d.day,theme:d.theme,time:d.post.time,cap:d.post.caption,slides:d.post.slides});
+  else FEED.push({k:'post',day:d.day,theme:d.theme,time:d.post.time,cap:d.post.caption,img:d.post.img});
+}
+const REEL_IC='<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M4 3h3l2 4H6L4 3zm5 0h3l2 4h-3L9 3zm5 0h3l2 4h-3l-2-4zM4 9h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9zm6 2v7l5-3.5L10 11z"/></svg>';
+const CAR_IC='<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7 7h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M4 4h12v2H5v11H3V5a1 1 0 0 1 1-1z" opacity=".85"/></svg>';
+function thumb(it){return it.k==='reel'?it.poster:it.k==='carousel'?it.slides[0]:it.img;}
+function buildStats(){document.getElementById('stats').innerHTML='<div><b>'+FEED.length+'</b> posts</div><div><b>0</b> followers</div><div><b>0</b> following</div>';}
+function buildGrid(){
+  document.getElementById('grid').innerHTML=FEED.map((it,i)=>'<button class="cellbtn" onclick="openLb('+i+')"><span class="day">Day '+it.day+'</span>'+(it.k==='reel'?REEL_IC:it.k==='carousel'?CAR_IC:'')+'<img loading="lazy" src="'+thumb(it)+'"></button>').join('');
+}
+let cur=0, slideIdx=0;
+function media(it){
+  if(it.k==='reel')return '<video class="cur" controls autoplay playsinline src="'+it.media+'"></video>';
+  if(it.k==='post')return '<img class="cur" src="'+it.img+'">';
+  // carousel
+  return '<img class="cur" id="lbslide" src="'+it.slides[0]+'"><button class="lbnav p" onclick="cslide(-1)">‹</button><button class="lbnav n" onclick="cslide(1)">›</button><div class="cc2" id="lbcc">1 / '+it.slides.length+'</div>';
+}
+function dlArea(it){
+  if(!DL)return '<a class="dlbtn" style="background:#efefef;color:#262626" href="'+(it.media||it.img||it.slides[0])+'" target="_blank" rel="noopener">Open ↗</a>';
+  if(it.k==='reel')return '<a class="dlbtn" href="'+it.media+'" download>⬇ Download reel</a>';
+  if(it.k==='post')return '<a class="dlbtn" href="'+it.img+'" download>⬇ Download post</a>';
+  return '<button class="dlbtn" onclick="dlAll('+cur+')">⬇ Download all 6 slides</button>';
+}
+function openLb(i){cur=i;slideIdx=0;const it=FEED[i];
+  document.getElementById('lbmedia').innerHTML=media(it);
+  document.getElementById('lbsub').textContent='Day '+it.day+' · '+it.theme+' · 🕐 '+it.time;
+  document.getElementById('lbcap').textContent=it.cap;
+  document.getElementById('lbdl').innerHTML=dlArea(it);
+  document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeLb(){document.getElementById('lb').classList.remove('on');document.getElementById('lbmedia').innerHTML='';document.body.style.overflow='';}
+function cslide(d){const it=FEED[cur];slideIdx=(slideIdx+d+it.slides.length)%it.slides.length;document.getElementById('lbslide').src=it.slides[slideIdx];document.getElementById('lbcc').textContent=(slideIdx+1)+' / '+it.slides.length;}
+function dlAll(i){const it=FEED[i];it.slides.forEach((s,j)=>{const a=document.createElement('a');a.href=s;a.download='day'+it.day+'-slide-'+(j+1)+'.jpg';document.body.appendChild(a);a.click();a.remove();});}
+document.getElementById('lb').addEventListener('click',closeLb);
+document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();const it=FEED[cur];if(it.k==='carousel'){if(e.key==='ArrowRight')cslide(1);if(e.key==='ArrowLeft')cslide(-1);}});
+buildStats();buildGrid();
+</script>
+</body>
+</html>
